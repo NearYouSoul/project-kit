@@ -46,15 +46,14 @@ my-project/
 
 ## Установка
 
-Скопируй папку скилла туда, где его найдёт агент:
+```bash
+npx skills add NearYouSoul/project-kit
+```
 
-| Агент | Папка |
-|---|---|
-| Claude Code | `~/.claude/skills/project-kit/` |
-| Codex | `~/.codex/skills/project-kit/` |
+Или вручную — склонируй в папку скиллов агента (`~/.claude/skills/` для Claude Code, `~/.codex/skills/` для Codex):
 
 ```bash
-git clone https://github.com/<owner>/project-kit ~/.claude/skills/project-kit
+git clone https://github.com/NearYouSoul/project-kit ~/.claude/skills/project-kit
 ```
 
 ## Использование
@@ -63,6 +62,20 @@ git clone https://github.com/<owner>/project-kit ~/.claude/skills/project-kit
 2. Скажи «разворачиваем проект».
 3. Ответь в форме (или в чате), подтверди спецификацию — агент создаст проект скриптом и предложит перенести брифинг в документацию.
 4. Дальше работай в проекте как обычно: агент читает `AGENTS.md` и `context/` при каждом старте.
+
+## Документация
+
+| | |
+|---|---|
+| [Быстрый старт](docs/getting-started.md) | установка, первый проект шаг за шагом |
+| [Концепции](docs/concepts.md) | совместная работа, автономность, поток задачи, канон, git как журнал |
+| [Структура проекта](docs/project-structure.md) | что за файлы и папки появляются |
+| [Настройки](docs/settings.md) | панель настроек и справочник значений |
+| [Трекеры](docs/trackers.md) | Obsidian Kanban и Backlog.md |
+| [doctor](docs/doctor.md) | что проверяет и как читать отчёт |
+| [Сервер и секреты](docs/server-and-secrets.md) | агент на сервере, Tailscale, SOPS |
+| [Карта архитектуры](docs/architecture-map.md) | объяснение архитектуры текстом или картой groma.md |
+| [Неполадки](docs/troubleshooting.md) | что делать, если что-то не открылось |
 
 ## Устройство скилла
 
@@ -76,6 +89,7 @@ git clone https://github.com/<owner>/project-kit ~/.claude/skills/project-kit
 | `scripts/board.mjs` | лаунчер веб-доски Backlog.md |
 | `templates/` | шаблоны файлов проекта |
 | `reference/` | справка агенту: формат формы, подключение карты архитектуры |
+| `docs/` | документация для человека |
 
 ## Ограничения v1
 
