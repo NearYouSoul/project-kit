@@ -1,0 +1,34 @@
+# temp: принадлежит машине
+temp/notes.md
+temp/scratch/*
+!temp/scratch/.gitkeep
+
+# секреты в открытом виде
+env/
+.env
+.env.*
+!.env.example
+
+# Obsidian: состояние окна, не настройки
+.obsidian/workspace*.json
+.obsidian/cache
+.obsidian/plugins/
+
+# тяжёлые бинарники в архиве
+archive/**/*.zip
+archive/**/*.7z
+archive/**/*.rar
+archive/**/*.mp4
+archive/**/*.mov
+archive/**/*.psd
+archive/**/*.iso
+
+# системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+<<#split>>
+
+# продуктовый репозиторий — отдельный git
+/<<name>>/
+<</split>>

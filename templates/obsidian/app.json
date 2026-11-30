@@ -1,0 +1,12 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "showInlineTitle": false,
+  "userIgnoreFilters": [
+<<#backlog>>
+    "backlog/archive/",
+<</backlog>>
+    "archive/"
+  ]
+}

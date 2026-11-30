@@ -1,0 +1,8 @@
+{
+<<#kanban>>
+  "search": "-path:archive"
+<</kanban>>
+<<#backlog>>
+  "search": "-path:archive -path:backlog/archive"
+<</backlog>>
+}

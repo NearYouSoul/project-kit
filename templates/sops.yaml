@@ -1,0 +1,9 @@
+# Правила шифрования SOPS: какой файл какими публичными age-ключами.
+# Новая машина — её публичный ключ в нужный список, затем `sops updatekeys secrets/<env>.yaml`.
+creation_rules:
+  - path_regex: secrets/dev\.yaml$
+    age: >-
+      <<age_key>>
+  - path_regex: secrets/prod\.yaml$
+    age: >-
+      <<age_key>>

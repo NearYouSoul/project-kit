@@ -1,0 +1,111 @@
+{
+  "commit": {
+    "label": "Кто коммитит",
+    "default": "auto",
+    "options": [
+      { "value": "auto", "hint": "агент сам" },
+      { "value": "confirm", "hint": "агент показывает и ждёт «да»" },
+      { "value": "suggest", "hint": "агент только пишет текст коммита" }
+    ]
+  },
+  "commit_lang": {
+    "label": "Язык текста коммитов",
+    "default": "ru",
+    "note": "type, scope и термины — всегда на английском",
+    "options": [
+      { "value": "ru", "hint": "русский" },
+      { "value": "en", "hint": "английский" }
+    ]
+  },
+  "push": {
+    "label": "Push после коммита",
+    "default": "auto",
+    "options": [
+      { "value": "auto", "hint": "агент сам" },
+      { "value": "manual", "hint": "пушит человек" }
+    ]
+  },
+  "methodology": {
+    "label": "Методологические скиллы",
+    "type": "skills",
+    "default": [],
+    "note": "список {skill, mode: always | on-request}; пусто — без методологии",
+    "help": "Название скилла, как его видит твой агент, — не путь к файлу. Посмотреть, какие есть: команда /skills в чате с агентом. Пример: compound-engineering, superpowers. Ошибёшься в написании — не страшно, агент поймёт, о каком скилле речь. Пусто — агент работает без методологии.",
+    "modes": [
+      { "value": "always", "hint": "работать по скиллу всегда" },
+      { "value": "on-request", "hint": "только когда человек попросил" }
+    ]
+  },
+  "plan_gate": {
+    "label": "План до кода",
+    "default": "complex",
+    "options": [
+      { "value": "always", "hint": "всегда" },
+      { "value": "complex", "hint": "для крупных задач" },
+      { "value": "never", "hint": "без отдельного плана" }
+    ]
+  },
+  "review": {
+    "label": "Кто принимает задачу",
+    "default": "user",
+    "options": [
+      { "value": "user", "hint": "человек, через Review" },
+      { "value": "agent", "hint": "агент сам закрывает в Done" }
+    ]
+  },
+  "workspace": {
+    "label": "Где работает агент",
+    "default": "local",
+    "options": [
+      { "value": "local", "hint": "ПК" },
+      { "value": "server", "hint": "сервер" },
+      { "value": "both", "hint": "обе машины" }
+    ]
+  },
+  "tracker": {
+    "label": "Задачи",
+    "default": "kanban",
+    "locked": true,
+    "options": [
+      { "value": "kanban", "hint": "доска board.md в Obsidian" },
+      { "value": "backlog", "hint": "Backlog.md" }
+    ]
+  },
+  "repo_layout": {
+    "label": "Репозитории",
+    "default": "single",
+    "locked": true,
+    "options": [
+      { "value": "single", "hint": "один" },
+      { "value": "split", "hint": "dev + вложенный продуктовый" }
+    ]
+  },
+  "product_repo": {
+    "label": "URL продуктового репозитория",
+    "type": "text",
+    "default": "",
+    "when": { "repo_layout": "split" },
+    "note": "заполнить после создания remote",
+    "placeholder": "git@github.com:user/project.git"
+  },
+  "secrets": {
+    "label": "Секреты",
+    "default": "env",
+    "locked": true,
+    "options": [
+      { "value": "env", "hint": "папка env/ вне git" },
+      { "value": "sops", "hint": "шифрованные secrets/*.yaml в git" }
+    ]
+  },
+  "prod_access": {
+    "label": "Prod-секреты, действует при secrets: sops",
+    "default": "ask",
+    "activeWhen": { "secrets": "sops" },
+    "inactiveReason": "Работает только с шифрованными секретами (secrets: sops).",
+    "options": [
+      { "value": "none", "hint": "не трогать" },
+      { "value": "ask", "hint": "спрашивать перед каждым действием" },
+      { "value": "full", "hint": "как dev" }
+    ]
+  }
+}
